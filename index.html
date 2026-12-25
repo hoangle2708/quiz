@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hệ thống trắc nghiệm học thuật môn Lý luận chung về Nhà nước và Pháp luật – 40 câu hỏi 4 tầng độ khó bám sát tài liệu 100 Câu vấn đáp LLC." />
+  <title>Trắc nghiệm Lý luận chung về Nhà nước &amp; Pháp luật</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B365D'/%3E%3Cpath d='M32 14v32M22 46h20M16 22h32M16 22l-5 12h10l-5-12zm32 0l-5 12h10l-5-12z' fill='none' stroke='%23E3B963' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("llc_quiz_prefs_v1");
+        if (raw) {
+          var prefs = JSON.parse(raw);
+          if (prefs && prefs.theme === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        }
+      } catch (_e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== TOP GLOBAL HEADER / HUD ==================== -->
+    <header class="top-bar" id="top-bar" aria-label="Thanh điều hướng và trạng thái">
+      <div class="top-bar__inner">
+        <div class="brand" id="brand-home" role="button" tabindex="0" aria-label="Trang chủ bài trắc nghiệm">
+          <span class="brand__emblem" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v17" />
+              <path d="M7 20h10" />
+              <path d="M5 7h14" />
+              <path d="M5 7l-2.5 6.5a3 3 0 0 0 5 0L5 7z" />
+              <path d="M19 7l-2.5 6.5a3 3 0 0 0 5 0L19 7z" />
+            </svg>
+          </span>
+          <div class="brand__text">
+            <span class="brand__kicker">Đại học Luật · Khảo thí học thuật</span>
+            <span class="brand__title">Lý luận chung NN &amp; PL</span>
+          </div>
+        </div>
+
+        <!-- Playing HUD stats (visible only during quiz) -->
+        <div class="hud-center" id="hud-center" hidden>
+          <span class="level-badge" id="hud-level" data-level="1">Mức 1 · Nhận biết</span>
+          <div class="hud-metrics">
+            <span class="hud-pill" title="Câu hiện tại">
+              <strong id="hud-counter">1 / 40</strong>
+            </span>
+            <span class="hud-pill hud-pill--score" title="Điểm hiện tại">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+              <strong id="hud-score">0</strong>
+            </span>
+            <span class="hud-pill hud-pill--streak" id="hud-streak-pill" title="Chuỗi trả lời đúng liên tiếp">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
+              <strong id="hud-streak">0</strong>
+            </span>
+            <span class="hud-pill hud-pill--timer" id="hud-timer-pill" title="Thời gian">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="13" r="8" />
+                <path d="M12 9v4l2.5 1.5" />
+                <path d="M9 2h6" />
+              </svg>
+              <strong id="hud-timer">00:00</strong>
+            </span>
+          </div>
+        </div>
+
+        <!-- Global utility buttons -->
+        <div class="hud-actions">
+          <button type="button" class="icon-btn" id="btn-hud-pin" title="Ghim câu hỏi này để ôn lại (P)" aria-label="Ghim câu hỏi hiện tại" aria-pressed="false" hidden>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="btn-sound" title="Bật / Tắt âm thanh (M)" aria-label="Bật hoặc tắt âm thanh" aria-pressed="true">
+            <svg class="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg class="icon-sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="btn-theme" title="Chuyển chế độ Sáng / Tối" aria-label="Chuyển đổi giao diện Sáng và Tối">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn icon-btn--danger" id="btn-hud-exit" title="Về màn hình chính hoặc làm lại" aria-label="Về màn hình chính" hidden>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 0 0 1 1h3m10-11l2 2m-2-2v10a1 1 0 0 1-1 1h-3m-6 0a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1m-6 0h6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Smooth progress bar attached to bottom of HUD -->
+      <div class="progress-track" id="progress-track" hidden role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Tiến độ hoàn thành bài thi">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <main class="main-container">
+      <!-- ==================== VIEW 1: START SCREEN ==================== -->
+      <section class="view view--active" id="view-start" aria-labelledby="start-heading">
+        <div class="hero-card">
+          <div class="hero-card__badge">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            <span>Nguồn chuẩn: 100 Câu vấn đáp LLC (Câu 1 – Câu 66)</span>
+          </div>
+          <h1 class="hero-card__title" id="start-heading">Thi trắc nghiệm Lý luận chung về Nhà nước và Pháp luật</h1>
+          <p class="hero-card__subtitle">
+            Ngân hàng <strong id="meta-total-count">40</strong> câu hỏi kiểm tra sâu bản chất pháp lý, loại bỏ bẫy đoán mò và phân tích chi tiết điểm sai ngay sau từng lựa chọn.
+          </p>
+
+          <!-- LocalStorage quick stats -->
+          <div class="quick-stats" aria-label="Thống kê luyện tập cá nhân">
+            <div class="stat-chip">
+              <span class="stat-chip__label">Điểm cao nhất</span>
+              <strong class="stat-chip__value" id="stat-best-score">—</strong>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-chip__label">Số lượt đã luyện</span>
+              <strong class="stat-chip__value" id="stat-attempts">0 lượt</strong>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-chip__label">Cần ôn (Sai / Ghim)</span>
+              <strong class="stat-chip__value" id="stat-review-bank">0 câu</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topic Selection -->
+        <div class="panel">
+          <div class="panel__header">
+            <h2 class="panel__title">1. Chọn phạm vi chuyên đề</h2>
+            <span class="panel__hint" id="selected-topic-summary">40 câu · Câu 1 – Câu 66</span>
+          </div>
+          <div class="topic-grid" id="topic-grid" role="radiogroup" aria-label="Chọn chuyên đề ôn tập"></div>
+        </div>
+
+        <!-- 4-Level Progressive Difficulty Overview -->
+        <div class="panel">
+          <div class="panel__header">
+            <h2 class="panel__title">2. Thang độ khó tăng dần 4 tầng</h2>
+            <span class="panel__hint">Từ nhận biết chính xác đến vận dụng tình huống</span>
+          </div>
+          <div class="tier-grid" id="tier-grid"></div>
+        </div>
+
+        <!-- Mode & Options -->
+        <div class="panel">
+          <div class="panel__header">
+            <h2 class="panel__title">3. Chế độ làm bài &amp; Tùy chọn</h2>
+          </div>
+
+          <div class="mode-grid" id="mode-grid" role="radiogroup" aria-label="Chọn chế độ làm bài">
+            <button type="button" class="mode-card mode-card--selected" data-mode="practice" role="radio" aria-checked="true">
+              <div class="mode-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+              </div>
+              <div class="mode-card__body">
+                <strong>Luyện tập chuẩn</strong>
+                <span>Đi lần lượt từ Mức 1 đến Mức 4, không giới hạn thời gian, đọc kỹ giải thích pháp lý.</span>
+              </div>
+            </button>
+
+            <button type="button" class="mode-card" data-mode="timed" role="radio" aria-checked="false">
+              <div class="mode-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="13" r="8" />
+                  <path d="M12 9v4l2.5 1.5" />
+                  <path d="M9 2h6" />
+                </svg>
+              </div>
+              <div class="mode-card__body">
+                <strong>Thi thử áp lực thời gian</strong>
+                <span>Đếm ngược 45 giây cho mỗi câu hỏi, tự động chốt và chấm điểm khi hết giờ.</span>
+              </div>
+            </button>
+
+            <button type="button" class="mode-card mode-card--review" data-mode="review" id="mode-review-btn" role="radio" aria-checked="false" hidden>
+              <div class="mode-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                </svg>
+              </div>
+              <div class="mode-card__body">
+                <strong>Ôn lại câu từng sai / đã ghim <span class="count-pill" id="mode-review-count">0</span></strong>
+                <span>Tập trung xử lý dứt điểm những câu bạn từng nhầm bẫy hoặc đã đánh dấu ghim.</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="options-row">
+            <label class="toggle-control" for="toggle-shuffle">
+              <span class="toggle-control__text">
+                <strong>Trộn thứ tự phương án A / B / C / D</strong>
+                <small>Xáo trộn vị trí 4 phương án ở mỗi lượt thi mà vẫn giữ nhãn A, B, C, D chính xác.</small>
+              </span>
+              <span class="switch">
+                <input type="checkbox" id="toggle-shuffle" checked />
+                <span class="switch__track"></span>
+              </span>
+            </label>
+          </div>
+
+          <div class="start-cta-row">
+            <button type="button" class="btn btn--primary btn--lg" id="btn-start-quiz">
+              <span>Bắt đầu làm bài</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+            <p class="kbd-note">Hỗ trợ phím tắt: <kbd>A</kbd>–<kbd>D</kbd> hoặc <kbd>1</kbd>–<kbd>4</kbd> chọn đáp án · <kbd>Enter</kbd> / <kbd>Space</kbd> câu kế tiếp · <kbd>M</kbd> bật/tắt tiếng</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: PLAYING & FEEDBACK ==================== -->
+      <section class="view" id="view-playing" hidden aria-live="polite">
+        <article class="question-stage" id="question-stage">
+          <!-- Per-question countdown strip (timed mode only) -->
+          <div class="timer-strip" id="timer-strip" hidden>
+            <div class="timer-strip__fill" id="timer-strip-fill"></div>
+          </div>
+
+          <div class="question-card" id="question-card">
+            <div class="question-card__meta">
+              <span class="topic-tag" id="q-topic">Chuyên đề</span>
+              <span class="q-number" id="q-number">Câu 01</span>
+            </div>
+
+            <h2 class="question-card__text" id="q-text">Đang tải câu hỏi...</h2>
+
+            <div class="options-list" id="options-list" role="group" aria-label="Danh sách 4 phương án trả lời"></div>
+          </div>
+
+          <!-- Smooth grid-template-rows expanding explanation drawer -->
+          <div class="feedback-drawer" id="feedback-drawer" aria-hidden="true">
+            <div class="feedback-drawer__inner">
+              <div class="feedback-card" id="feedback-card">
+                <div class="feedback-verdict" id="feedback-verdict">
+                  <span class="feedback-verdict__icon" id="feedback-verdict-icon" aria-hidden="true"></span>
+                  <div class="feedback-verdict__copy">
+                    <strong id="feedback-verdict-title">Chính xác!</strong>
+                    <span id="feedback-verdict-sub">+10 điểm</span>
+                  </div>
+                </div>
+
+                <div class="feedback-grid">
+                  <div class="feedback-block feedback-block--core">
+                    <h3 class="feedback-block__label">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      </svg>
+                      Giải thích pháp lý cốt lõi
+                    </h3>
+                    <p id="exp-why-correct"></p>
+                  </div>
+
+                  <div class="feedback-block feedback-block--trap">
+                    <h3 class="feedback-block__label">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                        <line x1="12" y1="9" x2="12" y2="13" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                      </svg>
+                      Phân tích điểm bẫy
+                    </h3>
+                    <p id="exp-trap-point"></p>
+                  </div>
+                </div>
+
+                <div class="feedback-source">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                  </svg>
+                  <span id="exp-source-ref"></span>
+                </div>
+
+                <div class="feedback-actions">
+                  <button type="button" class="btn btn--ghost" id="btn-feedback-pin" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                    </svg>
+                    <span id="btn-feedback-pin-text">Ghim câu này để ôn lại</span>
+                  </button>
+
+                  <button type="button" class="btn btn--primary" id="btn-next-question">
+                    <span id="btn-next-label">Câu tiếp theo</span>
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="shortcut-bar" aria-hidden="true">
+            <span><kbd>A</kbd>–<kbd>D</kbd> / <kbd>1</kbd>–<kbd>4</kbd> Chọn</span>
+            <span><kbd>Enter</kbd> / <kbd>Space</kbd> Tiếp theo</span>
+            <span><kbd>P</kbd> Ghim câu</span>
+            <span><kbd>M</kbd> Âm thanh</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== VIEW 3: RESULT & REVIEW DASHBOARD ==================== -->
+      <section class="view" id="view-result" hidden aria-labelledby="result-heading">
+        <div class="result-hero">
+          <div class="score-ring-wrap">
+            <svg class="score-ring" viewBox="0 0 120 120" width="132" height="132" aria-hidden="true">
+              <circle class="score-ring__bg" cx="60" cy="60" r="52" />
+              <circle class="score-ring__fg" id="score-ring-fg" cx="60" cy="60" r="52" />
+            </svg>
+            <div class="score-ring__label">
+              <strong id="res-accuracy">0%</strong>
+              <span>Chính xác</span>
+            </div>
+          </div>
+
+          <div class="result-hero__info">
+            <span class="result-tier-badge" id="res-grade-badge">Hoàn thành bài thi</span>
+            <h2 class="result-hero__title" id="result-heading">Tổng kết kết quả học thuật</h2>
+            <p class="result-hero__comment" id="res-comment"></p>
+
+            <div class="result-kpis">
+              <div class="kpi-box">
+                <span>Tổng điểm</span>
+                <strong id="res-score">0 / 40</strong>
+              </div>
+              <div class="kpi-box">
+                <span>Thời gian</span>
+                <strong id="res-time">00:00</strong>
+              </div>
+              <div class="kpi-box">
+                <span>Chuỗi đúng dài nhất</span>
+                <strong id="res-max-streak">0</strong>
+              </div>
+              <div class="kpi-box">
+                <span>Chế độ</span>
+                <strong id="res-mode-label">Luyện tập</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="result-actions">
+          <button type="button" class="btn btn--primary" id="btn-retry-wrong">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10" />
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+            </svg>
+            <span id="btn-retry-wrong-text">Làm lại ngay các câu sai</span>
+          </button>
+          <button type="button" class="btn btn--secondary" id="btn-restart-all">Làm lại từ đầu</button>
+          <button type="button" class="btn btn--ghost" id="btn-copy-report">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span>Sao chép báo cáo kết quả</span>
+          </button>
+          <button type="button" class="btn btn--ghost" id="btn-back-start">Về màn hình chính</button>
+        </div>
+
+        <!-- 4-Tier Analytics Chart -->
+        <div class="panel">
+          <div class="panel__header">
+            <h3 class="panel__title">Phân tích năng lực theo 4 tầng độ khó</h3>
+            <span class="panel__hint" id="analytics-insight"></span>
+          </div>
+          <div class="tier-bars" id="tier-bars"></div>
+        </div>
+
+        <!-- Detailed Review List with Tabs -->
+        <div class="panel">
+          <div class="panel__header panel__header--tabs">
+            <h3 class="panel__title">Rà soát chi tiết từng câu hỏi</h3>
+            <div class="filter-tabs" id="review-tabs" role="tablist" aria-label="Bộ lọc câu hỏi xem lại">
+              <button type="button" class="filter-tab filter-tab--active" data-filter="all" role="tab" aria-selected="true">
+                Tất cả <span id="tab-count-all">0</span>
+              </button>
+              <button type="button" class="filter-tab" data-filter="wrong" role="tab" aria-selected="false">
+                Câu làm sai <span id="tab-count-wrong">0</span>
+              </button>
+              <button type="button" class="filter-tab" data-filter="pinned" role="tab" aria-selected="false">
+                Câu đã ghim <span id="tab-count-pinned">0</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="review-list" id="review-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== CONFIRMATION MODAL ==================== -->
+  <div class="modal-backdrop" id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h3 class="modal-card__title" id="modal-title">Tạm dừng bài làm hiện tại?</h3>
+      <p class="modal-card__desc" id="modal-desc">Bạn muốn làm lại từ câu đầu tiên hay quay về màn hình chính để chọn chuyên đề khác?</p>
+      <div class="modal-card__actions">
+        <button type="button" class="btn btn--ghost" id="modal-cancel">Tiếp tục làm bài</button>
+        <button type="button" class="btn btn--secondary" id="modal-restart">Làm lại bộ này</button>
+        <button type="button" class="btn btn--danger" id="modal-home">Về màn hình chính</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Scripts (deferred execution order, zero external dependencies, works directly on file://) -->
+  <script src="data/questions.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/quiz-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
